@@ -1,0 +1,80 @@
+{'kernel': 'linear', 'C': 0.01, 'train acc': 0.3964, 'val acc': 0.3686, 'frac SV': 0.9628, 'hit iter cap': False}
+{'kernel': 'linear', 'C': 0.1, 'train acc': 0.4058, 'val acc': 0.3666, 'frac SV': 0.9342, 'hit iter cap': True}
+{'kernel': 'linear', 'C': 1, 'train acc': 0.4092, 'val acc': 0.3666, 'frac SV': 0.9294, 'hit iter cap': True}
+{'kernel': 'linear', 'C': 10, 'train acc': 0.2576, 'val acc': 0.2526, 'frac SV': 0.9856, 'hit iter cap': True}
+{'kernel': 'linear', 'C': 100, 'train acc': 0.195, 'val acc': 0.191, 'frac SV': 0.9816, 'hit iter cap': True}
+{'kernel': 'rbf', 'C': 0.01, 'train acc': 0.3636, 'val acc': 0.3042, 'frac SV': 1.0, 'hit iter cap': False}
+{'kernel': 'rbf', 'C': 0.1, 'train acc': 0.4322, 'val acc': 0.3426, 'frac SV': 0.9994, 'hit iter cap': False}
+{'kernel': 'rbf', 'C': 1, 'train acc': 0.7766, 'val acc': 0.439, 'frac SV': 0.9784, 'hit iter cap': False}
+{'kernel': 'rbf', 'C': 10, 'train acc': 0.9888, 'val acc': 0.4346, 'frac SV': 0.9802, 'hit iter cap': False}
+{'kernel': 'rbf', 'C': 100, 'train acc': 1.0, 'val acc': 0.423, 'frac SV': 0.9794, 'hit iter cap': False}
+{'kernel': 'poly', 'C': 0.01, 'train acc': 0.1758, 'val acc': 0.1048, 'frac SV': 1.0, 'hit iter cap': False}
+{'kernel': 'poly', 'C': 0.1, 'train acc': 0.3274, 'val acc': 0.1414, 'frac SV': 0.9998, 'hit iter cap': False}
+{'kernel': 'poly', 'C': 1, 'train acc': 0.7828, 'val acc': 0.3132, 'frac SV': 0.989, 'hit iter cap': False}
+{'kernel': 'poly', 'C': 10, 'train acc': 0.9636, 'val acc': 0.3434, 'frac SV': 0.9674, 'hit iter cap': False}
+{'kernel': 'poly', 'C': 100, 'train acc': 0.9976, 'val acc': 0.3456, 'frac SV': 0.957, 'hit iter cap': False}
+C:\Users\91880\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\context.py:136: UserWarning: Could not find the number of physical cores for the following reason:
+[WinError 2] The system cannot find the file specified
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File "C:\Users\91880\AppData\Local\Programs\Python\Python311\Lib\site-packages\joblib\externals\loky\backend\context.py", line 257, in _count_physical_cores
+    cpu_info = subprocess.run(
+               ^^^^^^^^^^^^^^^
+  File "C:\Users\91880\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\91880\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "C:\Users\91880\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1538, in _execute_child
+    hp, ht, pid, tid = _winapi.CreateProcess(executable, args,
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    kernel       C  train acc  val acc  frac SV  hit iter cap
+0   linear    0.01     0.3964   0.3686   0.9628         False
+1   linear    0.10     0.4058   0.3666   0.9342          True
+2   linear    1.00     0.4092   0.3666   0.9294          True
+3   linear   10.00     0.2576   0.2526   0.9856          True
+4   linear  100.00     0.1950   0.1910   0.9816          True
+5      rbf    0.01     0.3636   0.3042   1.0000         False
+6      rbf    0.10     0.4322   0.3426   0.9994         False
+7      rbf    1.00     0.7766   0.4390   0.9784         False
+8      rbf   10.00     0.9888   0.4346   0.9802         False
+9      rbf  100.00     1.0000   0.4230   0.9794         False
+10    poly    0.01     0.1758   0.1048   1.0000         False
+11    poly    0.10     0.3274   0.1414   0.9998         False
+12    poly    1.00     0.7828   0.3132   0.9890         False
+13    poly   10.00     0.9636   0.3434   0.9674         False
+14    poly  100.00     0.9976   0.3456   0.9570         False
+selected: rbf 1.0
+SVM test acc: 0.4350 +- 0.0097
+            airplane  automobile  bird  cat  deer  dog  frog  horse  ship  truck
+airplane         471          52    68   32    34   23    24     31   185     80
+automobile        34         571    14   39    12   24    26     22    65    193
+bird              86          36   269   87   203   82   132     42    22     41
+cat               25          47    70  301    74  180   144     61    20     78
+deer              48          22   154   70   350   40   181     88    25     22
+dog               25          15    88  200    68  380    89     76    17     42
+frog              11          29    69  104   136   56   512     33    13     37
+horse             40          29    68   89   103   91    65    403    20     92
+ship             129          97    21   38    14   17    22     12   549    101
+truck             41         189    10   46     8   22    35     37    68    544
+automobile vs truck: 382 confusions, pair error rate 0.191, binary SVM support vector fraction 0.84
+cat vs dog: 380 confusions, pair error rate 0.190, binary SVM support vector fraction 0.95
+bird vs deer: 357 confusions, pair error rate 0.178, binary SVM support vector fraction 0.92
+ARI vs true labels: 0.05724585401108232
+NMI vs true labels: 0.10688496986147385
+ARI vs SVM predictions: 0.10021703155259451
+cluster       0    1    2    3   4    5    6    7    8    9
+true class                                                 
+airplane     37  413   87   59  24   50   23  131  134   42
+automobile  196   35  122  109  89  157   19  122   40  111
+bird         28  118  213  139  17  155  225   27   52   26
+cat          52   85  206  222  47  243   37   48   17   43
+deer         27   49  171  104  38  185  289   49   49   39
+dog          34   64  253  183  19  268   81   43   12   43
+frog         67   34   93  163  52  315  213   33    7   23
+horse        24   36  148  149  48  140   85   90   94  186
+ship         54  162   64   49  39   53    7  328  163   81
+truck       174   27   64   68  93   73   11  230  122  138
+cluster -> majority class: {0: 'automobile', 1: 'airplane', 2: 'dog', 3: 'cat', 4: 'truck', 5: 'frog', 6: 'deer', 7: 'ship', 8: 'ship', 9: 'horse'}
+mapped cluster accuracy vs true labels: 0.2458
+agreement between mapped clusters and SVM: 0.302
